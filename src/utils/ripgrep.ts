@@ -14,7 +14,12 @@ import { logError } from './log.js'
 import { getPlatform } from './platform.js'
 import { countCharInString } from './stringUtils.js'
 
-const __filename = fileURLToPath(import.meta.url)
+let __filename: string
+try {
+  __filename = fileURLToPath(import.meta.url)
+} catch {
+  __filename = process.argv[1] || process.cwd()
+}
 // we use node:path.join instead of node:url.resolve because the former doesn't encode spaces
 const __dirname = path.join(
   __filename,
